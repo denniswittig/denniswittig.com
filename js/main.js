@@ -1,7 +1,7 @@
 
 async function loadMedia() {
     try {
-        const response = await fetch('/data/public-media.json');
+        const response = await fetch('../data/public-media.json');
 
         if (!response.ok) {
             throw new Error('Medienkatalog konnte nicht geladen werden.');
@@ -21,7 +21,7 @@ function createMediaCard(item, type) {
     card.className = 'media-card';
 
     const imageClass = type === 'video' ? 'video' : 'photo';
-    const basePath = type === 'video' ? '/videos/' : '/photos/';
+    const basePath = type === 'video' ? '../videos/' : '../photos/';
 
     card.href = `${basePath}${item.id}/`;
 
