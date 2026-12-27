@@ -1,0 +1,521 @@
+
+/* ========================================
+   Base
+======================================== */
+
+:root {
+    color-scheme: dark;
+
+    --background: #151515;
+    --surface: #202020;
+    --text: #f5f5f5;
+    --text-muted: #999999;
+    --border: #333333;
+    --accent: #ffffff;
+
+    --content-width: 1400px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ========================================
+   Header
+======================================== */
+
+.site-header {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 32px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.header-subtitle {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+}
+
+/* ========================================
+   Main / Hero
+======================================== */
+
+main {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 50px 5%;
+    flex: 1;
+}
+
+.hero {
+    margin-bottom: 48px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    margin: 0 0 16px;
+}
+
+.hero p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ========================================
+   Category Cards
+======================================== */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.category-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.category-video {
+    background-image:
+        linear-gradient(to top, rgba(0,0,0,0.65), transparent),
+        url("../assets/video-cover.jpg");
+}
+
+.category-photo {
+    background-image:
+        linear-gradient(to top, rgba(0,0,0,0.65), transparent),
+        url("../assets/photo-cover.jpg");
+}
+
+.category-card:hover .category-image {
+    transform: scale(1.04);
+}
+
+.category-content {
+    padding: 20px 0;
+}
+
+.category-content h2 {
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    margin: 0 0 8px;
+}
+
+.category-content span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Footer
+======================================== */
+
+.site-footer {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 28px 5%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.site-footer nav {
+    display: flex;
+    gap: 24px;
+}
+
+.site-footer a:hover {
+    color: var(--text);
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        padding: 24px 6%;
+    }
+
+    .header-subtitle {
+        font-size: 0.55rem;
+    }
+
+    main {
+        padding: 40px 6%;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .hero {
+        margin-bottom: 32px;
+    }
+
+    .site-footer {
+        padding: 24px 6%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+}
+
+
+/* ========================================
+   Media Overview
+======================================== */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+
+.media-card {
+    display: block;
+    min-width: 0;
+}
+
+.media-card-image {
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.media-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.media-card:hover .media-card-image img {
+    transform: scale(1.04);
+}
+
+.media-card-image.video {
+    aspect-ratio: 16 / 9;
+}
+
+.media-card-image.photo {
+    aspect-ratio: 1 / 1;
+}
+
+.media-card h2 {
+    margin: 14px 0 6px;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.media-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+
+/* ========================================
+   Photo Gallery
+======================================== */
+
+.gallery-meta {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 16px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.photo-grid-item {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+}
+
+.photo-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.photo-grid-item:hover img {
+    transform: scale(1.05);
+}
+
+.download-section {
+    margin-top: 40px;
+}
+
+.download-button {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 14px 22px;
+    transition: background 0.2s ease;
+}
+
+.download-button:hover {
+    background: var(--surface);
+}
+
+/* ========================================
+   Lightbox
+======================================== */
+
+.lightbox[hidden],
+.download-section[hidden] {
+    display: none;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox img {
+    max-width: 85vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 2.5rem;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 30px;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#lightbox-prev {
+    left: 20px;
+}
+
+#lightbox-next {
+    right: 20px;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Lightbox layout */
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Lightbox download icon */
+.lightbox-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 16px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-download:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-download[hidden] {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .lightbox img {
+        max-width: 95vw;
+    }
+}
+
+
+/* ========================================
+   Video Player
+======================================== */
+
+.video-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    object-fit: contain;
+}
+
+.video-error {
+    color: #ff7777;
+    margin-top: 16px;
+    font-size: 0.9rem;
+}
+
+
+/* ========================================
+   Back Navigation
+======================================== */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+.back-link .back-arrow {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.back-link:hover .back-arrow {
+    transform: translateX(-4px);
+}
+
+/* ========================================
+   Legal Pages
+======================================== */
+
+.legal-content {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 80px;
+    line-height: 1.8;
+}
+
+.legal-content h2 {
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+.legal-content p,
+.legal-content ul {
+    color: var(--text-secondary);
+}
+
+.legal-content ul {
+    padding-left: 24px;
+}
+
+.legal-content a {
+    color: var(--text-primary);
+}

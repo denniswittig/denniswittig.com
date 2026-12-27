@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="index, follow">
+
+    <title>Fotogalerie | Dennis Wittig</title>
+
+    <link rel="stylesheet" href="../../../css/style.css">
+    <script src="../../../js/gallery.js" defer></script>
+</head>
+
+<script type="application/json" id="media-data">
+{"id": "550e8400-e29b-41d4-a716-446655440002", "title": "Beispielfotogalerie", "description": "Eine Beispielgalerie mit mehreren Fotografien.", "date": "2026-06-20", "location": "Eisenhüttenstadt", "visibility": "public", "allowOriginalDownloads": true, "thumbnail": "/media/photos/550e8400-e29b-41d4-a716-446655440002/thumbnail.webp", "originalArchive": "/media/photos/550e8400-e29b-41d4-a716-446655440002/originals.zip", "photos": [{"id": "photo-001", "title": "foto-001", "thumbnail": "/media/photos/550e8400-e29b-41d4-a716-446655440002/thumbnails/foto-001.webp", "preview": "/media/photos/550e8400-e29b-41d4-a716-446655440002/previews/foto-001.webp", "original": "/media/photos/550e8400-e29b-41d4-a716-446655440002/originals/foto-001.jpg"}, {"id": "photo-002", "title": "foto-002", "thumbnail": "/media/photos/550e8400-e29b-41d4-a716-446655440002/thumbnails/foto-002.webp", "preview": "/media/photos/550e8400-e29b-41d4-a716-446655440002/previews/foto-002.webp", "original": "/media/photos/550e8400-e29b-41d4-a716-446655440002/originals/foto-002.jpg"}, {"id": "photo-003", "title": "foto-003", "thumbnail": "/media/photos/550e8400-e29b-41d4-a716-446655440002/thumbnails/foto-003.webp", "preview": "/media/photos/550e8400-e29b-41d4-a716-446655440002/previews/foto-003.webp", "original": "/media/photos/550e8400-e29b-41d4-a716-446655440002/originals/foto-003.jpg"}]}
+</script>
+
+<body data-gallery-id="550e8400-e29b-41d4-a716-446655440002">
+
+    <header class="site-header">
+        <a href="../../../" class="site-logo">DENNIS WITTIG</a>
+        <span class="header-subtitle">PHOTOGRAPHY & VIDEO</span>
+    </header>
+
+    <main>
+
+        <a href="../../../photos/" class="back-link">
+            <span class="back-arrow">←</span>
+            Zurück zu Fotos
+        </a>
+
+        <section class="hero">
+            <h1 id="gallery-title">Fotogalerie</h1>
+            <p id="gallery-description"></p>
+            <p id="gallery-meta" class="gallery-meta"></p>
+        </section>
+
+        <section id="gallery-grid" class="photo-grid"></section>
+
+        <section id="original-downloads" class="download-section" hidden>
+            <a id="download-all" class="download-button" href="#">
+                Alle Originalfotos herunterladen (ZIP)
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>© Dennis Wittig</span>
+        <nav>
+            <a href="../../../legal/impressum.html">Impressum</a>
+            <a href="../../../legal/datenschutz.html">Datenschutz</a>
+        </nav>
+    </footer>
+
+    <div id="lightbox" class="lightbox" hidden>
+        <button id="lightbox-close" class="lightbox-close" aria-label="Schließen">×</button>
+        <button id="lightbox-prev" class="lightbox-nav" aria-label="Vorheriges Bild">‹</button>
+
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="">
+
+            <a
+                id="lightbox-download"
+                class="lightbox-download"
+                href="#"
+                aria-label="Originalfoto herunterladen"
+                title="Originalfoto herunterladen"
+                hidden
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                </svg>
+            </a>
+        </div>
+
+        <button id="lightbox-next" class="lightbox-nav" aria-label="Nächstes Bild">›</button>
+
+        <div id="lightbox-counter" class="lightbox-counter"></div>
+    </div>
+
+</body>
+</html>
