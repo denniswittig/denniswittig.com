@@ -55,7 +55,7 @@ function setupDownloads() {
         downloadSection &&
         downloadAll
     ) {
-        downloadAll.href = originalArchive;
+        downloadAll.href = resolveMediaUrl(originalArchive);
         downloadAll.setAttribute('download', '');
         downloadSection.hidden = false;
     }
@@ -76,7 +76,7 @@ function renderGallery() {
 
         const image = document.createElement('img');
 
-        image.src = photo.thumbnail || photo.preview;
+        image.src = resolveMediaUrl(photo.thumbnail || photo.preview);
         image.alt = photo.title || '';
         image.loading = 'lazy';
 
@@ -108,8 +108,11 @@ function closeLightbox() {
 function updateLightbox() {
     const photo = galleryPhotos[currentPhotoIndex];
 
-    document.getElementById('lightbox-image').src = photo.preview;
-    document.getElementById('lightbox-image').alt = photo.title || '';
+    document.getElementById('lightbox-image').src =
+        resolveMediaUrl(photo.preview);
+
+    document.getElementById('lightbox-image').alt =
+        photo.title || '';
 
     document.getElementById('lightbox-counter').textContent =
         `${currentPhotoIndex + 1} / ${galleryPhotos.length}`;
@@ -122,7 +125,7 @@ function updateLightbox() {
         photo.original &&
         downloadLink
     ) {
-        downloadLink.href = photo.original;
+        downloadLink.href = resolveMediaUrl(photo.original);
         downloadLink.setAttribute('download', '');
         downloadLink.hidden = false;
     } else if (downloadLink) {
@@ -133,6 +136,8 @@ function updateLightbox() {
 
 
 function nextPhoto() {
+    if (!galleryPhotos.length) return;
+
     currentPhotoIndex =
         (currentPhotoIndex + 1) % galleryPhotos.length;
 
@@ -141,6 +146,8 @@ function nextPhoto() {
 
 
 function previousPhoto() {
+    if (!galleryPhotos.length) return;
+
     currentPhotoIndex =
         (currentPhotoIndex - 1 + galleryPhotos.length)
         % galleryPhotos.length;

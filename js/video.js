@@ -33,7 +33,7 @@ async function loadVideo() {
 
     const player = document.getElementById('video-player');
 
-    player.poster = videoData.thumbnail || '';
+    player.poster = resolveMediaUrl(videoData.thumbnail);
 
     player.addEventListener('error', () => {
         document.getElementById('video-error').hidden = false;
@@ -41,7 +41,7 @@ async function loadVideo() {
 
     const source = document.createElement('source');
 
-    source.src = videoData.source;
+    source.src = resolveMediaUrl(videoData.source);
     source.type = 'video/mp4';
 
     player.appendChild(source);

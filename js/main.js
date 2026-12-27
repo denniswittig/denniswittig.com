@@ -15,6 +15,7 @@ async function loadMedia() {
     }
 }
 
+
 function createMediaCard(item, type) {
     const card = document.createElement('a');
 
@@ -29,7 +30,7 @@ function createMediaCard(item, type) {
     imageContainer.className = `media-card-image ${imageClass}`;
 
     const image = document.createElement('img');
-    image.src = item.thumbnail;
+    image.src = resolveMediaUrl(item.thumbnail);
     image.alt = item.title;
     image.loading = 'lazy';
 
@@ -45,6 +46,7 @@ function createMediaCard(item, type) {
 
     return card;
 }
+
 
 async function renderMediaOverview(type) {
     const catalog = await loadMedia();
@@ -67,6 +69,7 @@ async function renderMediaOverview(type) {
         container.appendChild(createMediaCard(item, type));
     });
 }
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const mediaType = document.body.dataset.mediaType;
